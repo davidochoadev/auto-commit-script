@@ -36,7 +36,9 @@ Oppure dalla cartella del progetto: `npm install -g .` oppure `npm link`.
 
 ## Comportamento
 
-Lo script esegue sempre: **add .** (tutti i file), **commit** con messaggio `{prefisso}: {messaggio}`, e (salvo `--no-push`) **push** su `origin` sul branch corrente. Per `first`: init, add, commit, rinomina branch (default `main`), aggiunge remote `origin`, push.
+Lo script esegue sempre: **add .** (tutti i file), **commit** con messaggio `{prefisso}: {messaggio}`, e (salvo `--no-push`) **push** su `origin` sul branch corrente. I prefissi dei messaggi Git sono senza emoji (`Fix`, `Feat`, `Refactoring`, `Automatic Commit`).
+
+Se il working tree è pulito ma ci sono commit locali non pushati, `commit` ritenta solo il push. Prima del push fa fetch: se il remote è avanti, prova `git pull --rebase`. Per `first`: init, add, commit, rinomina branch (default `main`), remote `origin`, push. `commit first` richiede un URL e si rifiuta se la cartella ha già dei commit.
 
 ## Utilizzo
 
@@ -56,6 +58,7 @@ Esempi:
 
 ```bash
 commit
+commit "corretto bug nel login"
 commit fix "corretto bug nel login"
 commit feat "aggiunto pulsante export" --no-push
 commit refactoring "semplificata logica API"
@@ -82,11 +85,11 @@ Il comando non è in PATH in questa sessione. Prova:
 
 Se ancora non funziona, dalla cartella del progetto esegui di nuovo `npm link`.
 
-**"Niente da committare, working tree pulido"**  
-Non ci sono modifiche da includere nel commit. Lo script fa già add di tutti i file; se il messaggio appare comunque, la working tree è già pulita (nessun file modificato o non tracciato). Aggiungi o modifica file e riprova.
+**"Niente da committare, working tree pulita"**  
+Non ci sono modifiche da includere nel commit e non ci sono commit locali da pushare. Aggiungi o modifica file e riprova.
 
 **Push rifiutato / non-fast-forward**  
-Il remote ha commit che non hai in locale. Esegui `git pull --rebase origin <branch>` (o `git pull`) e poi ripeti il push o usa di nuovo `commit`.
+Il remote ha commit che non hai in locale. `commit` prova già fetch + rebase; se restano conflitti, risolvili, fai `git rebase --continue` e rilancia `commit`.
 
 ## Licenza
 

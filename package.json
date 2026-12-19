@@ -11,7 +11,11 @@
     "commit": "commit.js"
   },
   "preferGlobal": true,
-  "keywords": ["git", "commit", "automation"],
+  "keywords": [
+    "git",
+    "commit",
+    "automation"
+  ],
   "author": "davidochoa.dev@gmail.com",
   "license": "ISC",
   "engines": {
@@ -20,6 +24,6 @@
   "dependencies": {
     "chalk": "^5.2.0",
     "ora": "^9.3.0",
-    "simple-git": "^3.19.0"
+    "simple-git": "^4.3.0"
   }
 }
